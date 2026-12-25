@@ -88,20 +88,20 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 </nav>
 <script>
 const KEY='falcon2027v21';let S=JSON.parse(localStorage.getItem(KEY)||'{"marks":{},"checkins":{},"decisions":[],"weekly":{},"monthlyFinance":{},"lastBackup":""}');
-let selected=1;const shifts=[4,5,8,9,11,12,15,16,18,19,22,23,25,26,27,29];
+let selected=1,month=0;const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];function changeMonth(n){month=Math.max(0,Math.min(11,month+n));selected=1;render()}const shifts=[4,5,8,9,11,12,15,16,18,19,22,23,25,26,27,29];
 const events={3:'Kubota resume',4:'JICA signing, tell Matsui Kubota',5:'With love serious begins, TOEFL verdict',7:'Seminar 13:00 to 16:00',8:'JICE questionnaire, Rice decision',12:'Seminar 13:00 to 16:00',14:'Seminar 13:00 to 16:00',15:'Kubota submit before 17:00, presentation ready',19:'Seminar 13:00 to 16:00',21:'Comprehensive exam',26:'Seminar presentation Gisele Patrick Nakayama',28:'M2 final presentation',30:'JICA High School programme'};
 function save(){let ls0=document.getElementById('lastSave');if(ls0)ls0.textContent='Save state: Saving';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(ls0)ls0.textContent='Save state: Save failed';return}let now=new Date().toLocaleTimeString();document.getElementById('saved').textContent='Saved automatically '+now;let ls=document.getElementById('lastSave');if(ls)ls.textContent='Save state: '+(navigator.onLine?'Saved successfully':'Offline, saved on this device')+'. Last successful save: '+now;render()}
-function dow(d){return new Date(2027,0,d).getDay()}
+function dow(d){return new Date(2027,month,d).getDay()}
 function plan(d){let w=dow(d),a=[['sleep','07:00 to 08:00 Sleep record, target 7 hours','Must'],['academic','09:00 to 11:00 Academic deep work, 120 minutes','Must'],['python','11:00 to 12:00 Python ML, 60 minutes','Must']];
 if([0,1,3,5,6].includes(w))a.push(['japanese','12:30 to 13:00 Japanese, 30 minutes','Important']);
 if(w==1)a.push(['workout','15:00 to 16:00 Push workout gym, 60 minutes','Important']);if(w==3)a.push(['workout','15:00 to 16:00 Pull workout gym, 60 minutes','Important']);
 if(w==5)a.push(['workout','15:00 to 16:00 Legs workout gym, 60 minutes','Important']);if(w==6)a.push(['workout','15:00 to 15:45 Full body home workout, 45 minutes','Important']);
 if(w==0)a.push(['workout','15:00 to 15:30 Core and mobility home, 30 minutes','Important']);
 if(w==2||w==4)a.push(['seminar','13:00 Seminar','Must']);if(w==4)a.push(['basketball','Basketball Thursday only','Important']);
-if(events[d])a.push(['event',events[d],'Must']);if(shifts.includes(d))a.push(['shift','17:00 to 01:00 Work shift','Must']);
+if(month==0&&events[d])a.push(['event',events[d],'Must']);if(month==0&&shifts.includes(d))a.push(['shift','17:00 to 01:00 Work shift','Must']);
 a.push(['protein','Protein good, no procrastination','Optional']);return a}
-function marks(d){return S.marks[d]||{}}
-function counts(){let done=0,missed=0,deferred=0,total=0;for(let d=1;d<=31;d++){plan(d).forEach(x=>{total++;let v=marks(d)[x[0]];if(v=='done')done++;if(v=='missed')missed++;if(v=='defer')deferred++})}return{done,missed,deferred,total}}
+function marks(d){return S.marks[month+'-'+d]||S.marks[d]||{}}
+function counts(){let done=0,missed=0,deferred=0,total=0;for(let d=1;d<=new Date(2027,month+1,0).getDate();d++){plan(d).forEach(x=>{total++;let v=marks(d)[x[0]];if(v=='done')done++;if(v=='missed')missed++;if(v=='defer')deferred++})}return{done,missed,deferred,total}}
 function checkTotals(){let t={sleep:0,academic:0,python:0,japanese:0,exercise:0,saving:0,business:0,days:0};
 Object.entries(S.checkins).filter(([k])=>k.startsWith(month+'-')).map(([,v])=>v).forEach(c=>{let any=false;for(let k in t)if(k!='days'&&+c[k]){t[k]+=+c[k];any=true}if(any||c.win)t.days++});return t}
 function dims(){let c=counts(),t=checkTotals();let academic=Math.min(100,t.academic/12),technical=Math.min(100,t.python/18),fitness=Math.min(100,t.exercise/12),finance=Math.min(100,(t.saving/250000*70)+(t.business/300000*30)),japanese=Math.min(100,t.japanese/9),discipline=c.done+c.missed?c.done/(c.done+c.missed)*100:0;
@@ -109,11 +109,11 @@ return{Academic:[academic,25],Technical:[technical,20],Fitness:[fitness,15],Fina
 function score(){let d=dims(),s=0;for(let k in d)s+=d[k][0]*d[k][1]/100;return Math.round(s)}
 function render(){
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.centre').forEach(x=>x.classList.remove('active'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.c).classList.add('active');b.classList.add('active');scrollTo(0,0)});
-let cal=document.getElementById('cal');cal.innerHTML='';for(let d=1;d<=31;d++){let b=document.createElement('button');b.textContent=d+(events[d]?' •':'');if(d==selected)b.className='sel';b.onclick=()=>{selected=d;render()};cal.appendChild(b)}
+document.getElementById('monthName').textContent=monthNames[month]+' 2027';let cal=document.getElementById('cal');cal.innerHTML='';for(let d=1;d<=new Date(2027,month+1,0).getDate();d++){let b=document.createElement('button');b.textContent=d+(month==0&&events[d]?' •':'');if(d==selected)b.className='sel';b.onclick=()=>{selected=d;render()};cal.appendChild(b)}
 let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-document.getElementById('planTitle').textContent='Plan '+selected+' '+days[dow(selected)]+' January 2027';
+document.getElementById('planTitle').textContent='Plan '+selected+' '+days[dow(selected)]+' '+monthNames[month]+' 2027';
 document.getElementById('plan').innerHTML=plan(selected).map(x=>{let v=marks(selected)[x[0]]||'';return `<div class="row"><span><b>${x[2]}</b> ${x[1]}</span><span><button class="${v=='done'?'done':''}" onclick="mark('${x[0]}','done')">Done</button> <button class="${v=='missed'?'missed':''}" onclick="mark('${x[0]}','missed')">Missed</button> ${x[2]!='Must'?`<button class="${v=='defer'?'defer':''}" onclick="mark('${x[0]}','defer')">Defer</button>`:''}</span></div>`}).join('');
-let c=S.checkins[selected]||{};['sleep','academic','python','japanese','exercise','saving','business','weight','win','tomorrow'].forEach(id=>{let e=document.getElementById(id);if(document.activeElement!=e)e.value=c[id]||'';e.oninput=()=>{S.checkins[selected]=S.checkins[selected]||{};S.checkins[selected][id]=e.value;save()}});
+let ckey=month+'-'+selected;let c=S.checkins[ckey]||S.checkins[selected]||{};['sleep','academic','python','japanese','exercise','saving','business','weight','win','tomorrow'].forEach(id=>{let e=document.getElementById(id);if(document.activeElement!=e)e.value=c[id]||'';e.oninput=()=>{S.checkins[ckey]=S.checkins[ckey]||{};S.checkins[ckey][id]=e.value;save()}});
 let d=dims(),sc=score(),ct=counts(),t=checkTotals();
 document.getElementById('score').textContent=sc+'/100';
 document.getElementById('mission').textContent="Today's mission: academic deep work, Python ML, Japanese N4. Protect the most important academic milestone before optional activities.";
@@ -147,7 +147,7 @@ decisions.innerHTML=S.decisions.map(x=>`<div class="card"><b>${x.decision}</b><p
 obstacle.value=S.weekly.obstacle||'';correction.value=S.weekly.correction||'';
 obstacle.oninput=()=>{S.weekly.obstacle=obstacle.value;save()};correction.oninput=()=>{S.weekly.correction=correction.value;save()};
 }
-function mark(id,v){S.marks[selected]=S.marks[selected]||{};S.marks[selected][id]=S.marks[selected][id]==v?'':v;save()}
+function mark(id,v){let k=month+'-'+selected;S.marks[k]=S.marks[k]||{};S.marks[k][id]=S.marks[k][id]==v?'':v;save()}
 function addDecision(){if(!dDecision.value)return;S.decisions.push({decision:dDecision.value,reason:dReason.value,expected:dExpected.value,lesson:dLesson.value});save()}
 function exportBackup(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='falcon-2027-backup.json';a.click();S.lastBackup=new Date().toLocaleString();localStorage.setItem(KEY,JSON.stringify(S));render();backupMsg.textContent='Backup exported. Records verified: '+Object.keys(S.checkins).length+' records.'}
 function testRestore(){let corrupted='';try{JSON.parse('{bad json')}catch(e){corrupted=' Corrupted file test passed: bad file rejected safely, current data kept.'}let copy=JSON.parse(JSON.stringify(S));backupMsg.textContent='Restore test passed without replacing data. Check ins '+Object.keys(copy.checkins).length+', decisions '+copy.decisions.length+', marked days '+Object.keys(copy.marks).length+'. Duplicate prevention: same date and activity replaces one record.'+corrupted}
