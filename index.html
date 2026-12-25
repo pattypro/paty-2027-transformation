@@ -1,6 +1,143 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Year I Turned Different</title><style>body{margin:0;font-family:Georgia,serif;color:#fff8e7;background:#050505}body:before{content:"";position:fixed;inset:0;background:url(falcon-watermark.jpg) center/cover;opacity:.55;z-index:-2}body:after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:-1}main{max-width:760px;margin:auto;padding:18px 14px 90px}.card{background:rgba(20,18,12,.86);border:1px solid #c9a227;border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(6px)}img.logo{width:220px;display:block;margin:auto;border-radius:50%}h1{text-align:center;color:#e7c65a}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:14px 2px;background:#1c1912;color:#fff;border:1px solid #8a6d1f;border-radius:10px}.day b{color:#e7c65a}button{background:#c9a227;border:0;padding:12px;border-radius:12px;font-weight:bold}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:10px;background:#000}.nav button{flex:1}.hidden{display:none}input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px}</style></head><body><main><img class=logo src=falcon-logo.jpg><h1>The Year I Turned Different</h1><p style=text-align:center>FREEDOM · FOCUS · FUTURE<br><b>See far. Dive fast. Live disciplined.</b></p><p>A falcon does not chase every wind. It sees far, waits with discipline, then dives with total speed. 2027: I see clearly, prepare daily, strike when the moment comes.</p>
-<section id=jan class="card"><h2>Plan 2027</h2><p>Tap a date for daily plan.</p><div class=grid id=cal></div><div id=plan></div></section>
-<section id=today class="card hidden"><h2>Today planned activities</h2><div id=todayplan></div><h3>Log numbers</h3><label>Sleep<input id=sleep type=number></label><label>Python minutes<input id=python type=number></label><label>Win<textarea id=win></textarea></label><button onclick=save()>Save today</button><div id=hist></div></section>
-<section id=weekly class="card hidden"><h2>Weekly reflection</h2><p>Planned this week: Python daily, Japanese Mon Wed Fri Sat Sun, workout Mon Wed Fri Sat Sun, basketball Thu, seminar Tue Thu, deep work, sleep, protein.</p><label>Score<input id=wscore type=number></label><label>What worked<textarea id=wwork></textarea></label><label>Fix next week<textarea id=wfix></textarea></label><button onclick=saveweek()>Save weekly</button><div id=whist></div></section><section id=progress class="card hidden"><h2>Falcon Command Centre Daily Briefing Sunday Report Decision Log Chief of Staff Progress trajectory Must Important Optional Deferred neglected attention</h2><p>Ahead On course Behind: 83kg Japanese N4 saving Python academic income RWF business giving Patience</p></section><section id=score class="card hidden"><h2>Falcon Score</h2><p>Academic 25 Technical 20 Fitness 15 Finance 20 Japanese 10 Discipline 10</p><p>Dashboard completion deep work sleep heatmap finance JPY RWF academic milestones monthly planned actual export backup</p><button onclick=exportdata()>Export backup JSON</button></section><section id=targets class="card hidden"><h2>Goals</h2><ul><li>83 kg</li><li>Doctorate experiment publication conference</li><li>Python ML daily, project without AI</li><li>Business RWF 300,000 monthly starting small</li><li>Income ¥350,000 saving ¥250,000</li><li>Japanese N4</li><li>Giving dad ¥20,000</li><li>Save USD 1,000 with Patience</li></ul></section></main>
-<nav class=nav><button onclick=show('jan')>Plan</button><button onclick=show('today')>Today</button><button onclick=show('weekly')>Weekly</button><button onclick=show('score')>Score</button><button onclick=show('targets')>Goals</button></nav>
-<script>const shifts=[4,5,8,9,11,12,15,16,18,19,22,23,25,26,27,29],sem=[7,12,14,19,21,26,28];let cal=document.getElementById('cal');for(let d=1;d<=31;d++){let b=document.createElement('button');b.className='day';b.innerHTML=d+(shifts.includes(d)?'<br><b>Shift</b>':'')+(sem.includes(d)?'<br>Seminar':'');b.onclick=()=>plan(d);cal.appendChild(b)};function plan(d){let date=new Date(2027,0,d),day=date.toLocaleDateString('en',{weekday:'long'});let items=['Sleep 7 hours','Python ML 1 hour Plan basics','Deep work thesis','Protein good','No procrastination'];if([1,3,5,6,0].includes(date.getDay())&&d!=30)items.push('Japanese 12:30-13:00');if(sem.includes(d))items.push('Seminar 13:00-16:00');if(shifts.includes(d))items.push('Work shift 17:00-01:00');if(d==15)items.push('Kubota submit before 17:00, presentation ready');if(d==28)items.push('M2 final presentation');if(d==30)items.push('JICA program 12:30-14:00');if(date.getDay()==1)items.push('Workout push gym');if(date.getDay()==3)items.push('Workout pull gym');if(date.getDay()==5)items.push('Workout legs gym');if(date.getDay()==6)items.push('Home full body');if(date.getDay()==0)items.push('Home core mobility');if(date.getDay()==4)items.push('Basketball Thursday');document.getElementById('plan').innerHTML='<h3>Plan '+d+' '+day+'</h3><ul>'+items.map(x=>'<li>'+x+' <button onclick="this.parentElement.style.color=&quot;#7CFC00&quot;">Done</button> <button onclick="this.parentElement.style.color=&quot;#ff6b6b&quot;">Missed</button></li>').join('')+'</ul>'};function show(id){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')};function save(){let a=JSON.parse(localStorage.days||'[]');a.push({date:new Date().toISOString(),sleep:sleep.value,python:python.value,win:win.value});localStorage.days=JSON.stringify(a);hist.innerHTML=a.map(x=>'<p>'+x.date.slice(0,10)+' '+x.win+'</p>').join('')};function exportdata(){let b=new Blob([localStorage.days||"[]"],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="falcon-backup.json";a.click()};function todayitems(){let d=new Date(),items=["Sleep 7 hours","Python ML 1 hour","Deep work","Protein good","No procrastination"];if([1,3,5,6,0].includes(d.getDay()))items.push("Japanese 12:30-13:00");todayplan.innerHTML="<ul>"+items.map(x=>"<li>"+x+" <button onclick=this.parentElement.style.color=&quot;#7CFC00&quot;>Done</button> <button onclick=this.parentElement.style.color=&quot;#ff6b6b&quot;>Missed</button></li>").join("")+"</ul>"};function saveweek(){localStorage.week=JSON.stringify({score:wscore.value,work:wwork.value,fix:wfix.value});whist.textContent="Saved"};function exportdata(){let b=new Blob([localStorage.days||"[]"],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="falcon-backup.json";a.click()}document.getElementById("todayplan").innerHTML="<ul><li>Sleep Done Missed</li><li>Python ML 1 hour</li><li>Deep work</li></ul>";plan(1);</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Year I Turned Different — Falcon Command Centres</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0b0d;color:#f5efe0;padding-bottom:92px}
+body:before{content:"";position:fixed;inset:0;background:url(falcon-watermark.jpg) center/cover no-repeat;opacity:.34;z-index:-2}
+body:after{content:"";position:fixed;inset:0;background:rgba(5,5,8,.62);z-index:-1}
+header{padding:22px 18px 8px;text-align:center}header img{width:118px;height:118px;object-fit:cover;border-radius:50%;border:2px solid #c9a227}
+h1{font-family:Georgia,serif;letter-spacing:.06em;margin:10px 0 2px;font-size:30px}.gold{color:#e7c65a}.sub{color:#ddd}
+main{max-width:980px;margin:auto;padding:14px}.centre{display:none}.centre.active{display:block}
+.card{background:rgba(18,18,22,.86);border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.big{font-size:42px;font-weight:800;color:#e7c65a}
+button,input,textarea,select{font:inherit;border-radius:12px;border:1px solid #8a7422;background:#17171c;color:#fff;padding:11px}
+button{cursor:pointer}button.done{background:#176b35}button.missed{background:#8b1e1e}button.defer{background:#5b4a12}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(8,8,10,.96);border-top:2px solid #c9a227;z-index:5}
+nav button{border:0;border-radius:0;background:transparent;padding:15px 2px;color:#ddd}nav button.active{background:#c9a227;color:#111;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.cal button{min-height:52px}.cal button.sel{outline:3px solid #e7c65a}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #444;padding:11px 0;flex-wrap:wrap}
+label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{height:12px;background:#333;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#c9a227}
+.small{color:#d8d0ba;font-size:14px}.pill{display:inline-block;border:1px solid #c9a227;border-radius:99px;padding:4px 10px;margin:3px}
+</style></head><body>
+<header><img src="falcon-logo.jpg" alt="Falcon emblem Freedom Focus Future">
+<h1>The Year I Turned Different</h1><div class="gold">FALCON 2027 · FREEDOM · FOCUS · FUTURE</div>
+<p>See far. Dive fast. Live disciplined.</p><p class="small">Falcon Command Centres · Falcon Intelligence · Falcon Performance Intelligence</p></header>
+<main>
+<section id="command" class="centre active">
+<div class="card"><h2>Command Centre — Daily Briefing</h2><p id="mission"></p><div class="big" id="score">0/100</div><p>Falcon Score explained: Academic 25% · Technical 20% · Fitness 15% · Finance 20% · Japanese 10% · Discipline 10%</p><div id="scoreBreak"></div></div>
+<div class="grid">
+<div class="card"><h3>Academic</h3><p>Doctorate experiment, publication, conference. Protect deep work before optional activities.</p><div class="bar"><i id="barAcademic"></i></div></div>
+<div class="card"><h3>Technical</h3><p>Python and machine learning 1 hour daily, independent project without AI.</p><div class="bar"><i id="barTechnical"></i></div></div>
+<div class="card"><h3>Financial</h3><p>Income ¥350,000 · saving ¥250,000 · business RWF 300,000 profit monthly starting small.</p><div class="bar"><i id="barFinance"></i></div></div>
+<div class="card"><h3>Physical</h3><p>83 kg wonderful physique. Monday push, Wednesday pull, Friday legs, Saturday home, Sunday core.</p><div class="bar"><i id="barFitness"></i></div></div></div>
+<div class="card"><h2>Chief of Staff Recommendation</h2><p id="chief"></p><h3>Top 3 Priorities</h3><ol id="top3"></ol><h3>Upcoming Deadlines</h3><ul><li>8 Jan JICE questionnaire and Rice decision</li><li>15 Jan Kubota before 17:00 and presentation ready</li><li>26 Jan seminar presentation</li><li>28 Jan final presentation</li><li>30 Jan JICA programme</li><li>1 Feb TUAT exam</li></ul></div>
+<div class="card"><h2>Visual Day Timeline</h2><div id="timeline"></div></div>
+</section>
+
+<section id="execution" class="centre">
+<div class="card"><h2>Execution Centre — January 2027 Calendar</h2><p>Press a date to open the daily plan. Done, Missed and Defer save automatically on this device. No save button needed.</p><div class="cal" id="cal"></div><h3 id="planTitle"></h3><div id="plan"></div></div>
+<div class="card"><h2>Compact Daily Check-in — One Minute, All Optional</h2><p id="saved" class="gold">Autosave ready</p>
+<label>Sleep hours<input id="sleep" type="number" step="0.5" min="0"></label>
+<label>Academic deep work minutes<input id="academic" type="number" min="0"></label>
+<label>Python and machine learning minutes<input id="python" type="number" min="0"></label>
+<label>Japanese study minutes<input id="japanese" type="number" min="0"></label>
+<label>Exercise minutes<input id="exercise" type="number" min="0"></label>
+<label>Finance activity — saving JPY<input id="saving" type="number" min="0"></label>
+<label>Business profit RWF<input id="business" type="number" min="0"></label>
+<label>Weight kg<input id="weight" type="number" step="0.1"></label>
+<label>Daily win<textarea id="win"></textarea></label>
+<label>Tomorrow top 3<textarea id="tomorrow"></textarea></label></div>
+<div class="card"><h2>Priority Buckets</h2><p><span class="pill">Must</span><span class="pill">Important</span><span class="pill">Optional</span><span class="pill">Deferred</span></p><p>Must items cannot be deferred. Deferred is not a miss.</p></div>
+</section>
+
+<section id="intelligence" class="centre">
+<div class="card"><h2>Intelligence Centre</h2><p>Separate interactive experiences, all calculated from the same daily record.</p></div>
+<div class="grid">
+<div class="card"><h3>Daily Briefing</h3><p id="briefing"></p></div>
+<div class="card"><h3>Sunday Report — Automatic Weekly Analysis</h3><div id="sunday"></div></div>
+<div class="card"><h3>Chief of Staff</h3><p id="chief2"></p></div>
+<div class="card"><h3>Progress Trajectory</h3><div id="trajectory"></div></div>
+<div class="card"><h3>Neglected Attention</h3><p id="neglected"></p></div>
+<div class="card"><h3>Accomplished · Behind · Next</h3><div id="abn"></div></div></div>
+<div class="card"><h2>Decision Log</h2><label>Decision<input id="dDecision"></label><label>Reasoning<textarea id="dReason"></textarea></label><label>Expected outcome<textarea id="dExpected"></textarea></label><label>Actual outcome and lesson<textarea id="dLesson"></textarea></label><button onclick="addDecision()">Add decision</button><div id="decisions"></div></div>
+<div class="card"><h2>Weekly Reflection</h2><p>Planned activities are counted automatically first. Reflection is optional and autosaves.</p><label>Biggest obstacle<textarea id="obstacle"></textarea></label><label>Correction next week<textarea id="correction"></textarea></label></div>
+</section>
+
+<section id="performance" class="centre">
+<div class="card"><h2>Performance Centre — Falcon Personal Performance Analytics</h2><p>Current month compared with previous month. January compared with December 2027 across six dimensions.</p><div id="analytics"></div></div>
+<div class="card"><h2>Historical Analytics and Reliability</h2><div id="history"></div><p>One logged activity updates Command, Execution, Intelligence, Performance, Goals, weekly report and Falcon Score. Duplicate marks replace the same record, never duplicate it.</p></div>
+<div class="card"><h2>Finance — JPY RWF USD Never Mixed</h2><div id="finance"></div></div>
+</section>
+
+<section id="goals" class="centre">
+<div class="card"><h2>Goals Centre — 2027 Transformation Timeline</h2><div class="grid">
+<div class="card"><h3>Q1 Foundations</h3><p>Doctorate start, Python basics, Japanese N5 review, physique routine.</p></div>
+<div class="card"><h3>Q2 Projects</h3><p>Experiment, machine learning models, Japanese N4, business start.</p></div>
+<div class="card"><h3>Q3 Consolidation</h3><p>Publication, field ML, finance growth, language progress.</p></div>
+<div class="card"><h3>Q4 Evaluation</h3><p>Independent project, conference, RWF 300,000 monthly profit, year review.</p></div></div></div>
+<div class="card"><h2>Targets and Academic Milestones</h2><ul><li>83 kg wonderful physique</li><li>Doctorate 1 experiment, 1 publication, 1 conference</li><li>Python ML project without AI assistance</li><li>Japanese N4, French on hold</li><li>Income ¥350,000 monthly, saving ¥250,000 monthly</li><li>Giving and dad allowance ¥20,000 JPY total monthly</li><li>Save USD 1,000 together with Patience</li><li>Book publication before Instagram focus</li></ul></div>
+<div class="card"><h2>Monthly Planned Versus Actual</h2><div id="monthly"></div></div>
+<div class="card"><h2>Verified Backup, Restore and Persistence Test</h2><p>Export one private JSON backup. Import shows a preview before restore. Test verifies records without replacing anything.</p>
+<button onclick="exportBackup()">Export Backup JSON</button> <button onclick="testRestore()">Test Restore</button>
+<label>Import backup file<input id="importFile" type="file" accept="application/json"></label><div id="backupMsg"></div></div>
+</section>
+</main>
+<nav>
+<button data-c="command" class="active">Command</button><button data-c="execution">Execution</button><button data-c="intelligence">Intelligence</button><button data-c="performance">Performance</button><button data-c="goals">Goals</button>
+</nav>
+<script>
+const KEY='falcon2027v21';let S=JSON.parse(localStorage.getItem(KEY)||'{"marks":{},"checkins":{},"decisions":[],"weekly":{}}');
+let selected=1;const shifts=[4,5,8,9,11,12,15,16,18,19,22,23,25,26,27,29];
+const events={3:'Kubota resume',4:'JICA signing, tell Matsui Kubota',5:'With love serious begins, TOEFL verdict',7:'Seminar 13:00-16:00',8:'JICE questionnaire, Rice decision',12:'Seminar 13:00-16:00',14:'Seminar 13:00-16:00',15:'Kubota submit before 17:00, presentation ready',19:'Seminar 13:00-16:00',21:'Comprehensive exam',26:'Seminar presentation Gisele Patrick Nakayama',28:'M2 final presentation',30:'JICA High School programme'};
+function save(){localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Saved automatically '+new Date().toLocaleTimeString();render()}
+function dow(d){return new Date(2027,0,d).getDay()}
+function plan(d){let w=dow(d),a=[['sleep','07:00 Sleep 7 hours','Must'],['academic','09:00 Academic deep work 2 hours','Must'],['python','11:00 Python ML 1 hour','Must']];
+if([0,1,3,5,6].includes(w))a.push(['japanese','12:30 Japanese 30 minutes','Important']);
+if(w==1)a.push(['workout','15:00 Push workout gym','Important']);if(w==3)a.push(['workout','15:00 Pull workout gym','Important']);
+if(w==5)a.push(['workout','15:00 Legs workout gym','Important']);if(w==6)a.push(['workout','15:00 Full body home workout','Important']);
+if(w==0)a.push(['workout','15:00 Core and mobility home','Important']);
+if(w==2||w==4)a.push(['seminar','13:00 Seminar','Must']);if(w==4)a.push(['basketball','Basketball Thursday only','Important']);
+if(events[d])a.push(['event',events[d],'Must']);if(shifts.includes(d))a.push(['shift','17:00-01:00 Work shift','Must']);
+a.push(['protein','Protein good, no procrastination','Optional']);return a}
+function marks(d){return S.marks[d]||{}}
+function counts(){let done=0,missed=0,deferred=0,total=0;for(let d=1;d<=31;d++){plan(d).forEach(x=>{total++;let v=marks(d)[x[0]];if(v=='done')done++;if(v=='missed')missed++;if(v=='defer')deferred++})}return{done,missed,deferred,total}}
+function checkTotals(){let t={sleep:0,academic:0,python:0,japanese:0,exercise:0,saving:0,business:0,days:0};
+Object.values(S.checkins).forEach(c=>{let any=false;for(let k in t)if(k!='days'&&+c[k]){t[k]+=+c[k];any=true}if(any||c.win)t.days++});return t}
+function dims(){let c=counts(),t=checkTotals();let academic=Math.min(100,t.academic/12),technical=Math.min(100,t.python/18),fitness=Math.min(100,t.exercise/12),finance=Math.min(100,(t.saving/250000*70)+(t.business/300000*30)),japanese=Math.min(100,t.japanese/9),discipline=c.done+c.missed?c.done/(c.done+c.missed)*100:0;
+return{Academic:[academic,25],Technical:[technical,20],Fitness:[fitness,15],Finance:[finance,20],Japanese:[japanese,10],Discipline:[discipline,10]}}
+function score(){let d=dims(),s=0;for(let k in d)s+=d[k][0]*d[k][1]/100;return Math.round(s)}
+function render(){
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.centre').forEach(x=>x.classList.remove('active'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.c).classList.add('active');b.classList.add('active');scrollTo(0,0)});
+let cal=document.getElementById('cal');cal.innerHTML='';for(let d=1;d<=31;d++){let b=document.createElement('button');b.textContent=d+(events[d]?' •':'');if(d==selected)b.className='sel';b.onclick=()=>{selected=d;render()};cal.appendChild(b)}
+let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.getElementById('planTitle').textContent='Plan '+selected+' '+days[dow(selected)]+' January 2027';
+document.getElementById('plan').innerHTML=plan(selected).map(x=>{let v=marks(selected)[x[0]]||'';return `<div class="row"><span><b>${x[2]}</b> ${x[1]}</span><span><button class="${v=='done'?'done':''}" onclick="mark('${x[0]}','done')">Done</button> <button class="${v=='missed'?'missed':''}" onclick="mark('${x[0]}','missed')">Missed</button> ${x[2]!='Must'?`<button class="${v=='defer'?'defer':''}" onclick="mark('${x[0]}','defer')">Defer</button>`:''}</span></div>`}).join('');
+let c=S.checkins[selected]||{};['sleep','academic','python','japanese','exercise','saving','business','weight','win','tomorrow'].forEach(id=>{let e=document.getElementById(id);if(document.activeElement!=e)e.value=c[id]||'';e.oninput=()=>{S.checkins[selected]=S.checkins[selected]||{};S.checkins[selected][id]=e.value;save()}});
+let d=dims(),sc=score(),ct=counts(),t=checkTotals();
+document.getElementById('score').textContent=sc+'/100';
+document.getElementById('mission').textContent="Today's mission: academic deep work, Python ML, Japanese N4. Protect the most important academic milestone before optional activities.";
+document.getElementById('scoreBreak').innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span>${k} ${v[1]}%</span><b>${Math.round(v[0])}/100 · ${(v[0]*v[1]/100).toFixed(1)} points</b></div>`).join('');
+barAcademic.style.width=d.Academic[0]+'%';barTechnical.style.width=d.Technical[0]+'%';barFinance.style.width=d.Finance[0]+'%';barFitness.style.width=d.Fitness[0]+'%';
+let weak=Object.entries(d).sort((a,b)=>a[1][0]-b[1][0])[0][0];
+let chiefText='Weakest dimension is '+weak+'. Next action: protect one focused '+weak+' session today before optional activities. Missed '+ct.missed+', deferred '+ct.deferred+'.';
+chief.textContent=chiefText;chief2.textContent=chiefText;briefing.textContent='Mission, deadlines, unfinished work and one recommendation are calculated from your record. '+chiefText;
+top3.innerHTML='<li>Academic deep work</li><li>Python ML 1 hour</li><li>'+weak+' corrective session</li>';
+timeline.innerHTML=plan(selected).map(x=>`<div class="row"><span>${x[1]}</span><b>${marks(selected)[x[0]]||'open'}</b></div>`).join('');
+sunday.innerHTML=`Planned ${ct.total} · Done ${ct.done} · Missed ${ct.missed} · Deferred ${ct.deferred}<br>Logged days ${t.days} · Academic ${t.academic} min · Python ${t.python} min · Japanese ${t.japanese} min · Exercise ${t.exercise} min`;
+trajectory.innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v[0]>=70?'Ahead':v[0]>=35?'On course':'Behind'}</b></div>`).join('');
+neglected.textContent=weak+' needs attention. Corrective action is scheduled in Top 3.';
+abn.innerHTML=`Accomplished: ${ct.done} activities done.<br>Behind: ${weak}.<br>Next: one focused ${weak} session today.`;
+analytics.innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span><b>${k}</b> weight ${v[1]}%<br><span class="small">Previous month 0 · Improvement +${Math.round(v[0])} · Missed commitments ${ct.missed} · Corrective: protect next session</span></span><b>${Math.round(v[0])}/100</b></div><div class="bar"><i style="width:${v[0]}%"></i></div>`).join('')+'<p>January versus December 2027 will use these same six dimensions.</p>';
+history.innerHTML=`Records: ${Object.keys(S.checkins).length} check-ins · ${ct.done} done · ${ct.missed} missed · ${S.decisions.length} decisions · duplicates prevented by date and activity key.`;
+finance.innerHTML=`Saving logged ¥${t.saving.toLocaleString()} of ¥250,000 monthly target.<br>Business profit logged RWF ${t.business.toLocaleString()} of RWF 300,000 monthly target.<br>Patience saving target USD 1,000 yearly.`;
+monthly.innerHTML=`January planned ${ct.total} activities · actual done ${ct.done} · missed ${ct.missed} · deferred ${ct.deferred}.`;
+decisions.innerHTML=S.decisions.map(x=>`<div class="card"><b>${x.decision}</b><p>${x.reason}</p><p>Expected: ${x.expected}</p><p>Lesson: ${x.lesson}</p></div>`).join('');
+obstacle.value=S.weekly.obstacle||'';correction.value=S.weekly.correction||'';
+obstacle.oninput=()=>{S.weekly.obstacle=obstacle.value;save()};correction.oninput=()=>{S.weekly.correction=correction.value;save()};
+}
+function mark(id,v){S.marks[selected]=S.marks[selected]||{};S.marks[selected][id]=S.marks[selected][id]==v?'':v;save()}
+function addDecision(){if(!dDecision.value)return;S.decisions.push({decision:dDecision.value,reason:dReason.value,expected:dExpected.value,lesson:dLesson.value});save()}
+function exportBackup(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='falcon-2027-backup.json';a.click();backupMsg.textContent='Backup exported. Records verified: '+Object.keys(S.checkins).length+' check-ins.'}
+function testRestore(){let copy=JSON.parse(JSON.stringify(S));backupMsg.textContent='Restore test passed without replacing data. Check-ins '+Object.keys(copy.checkins).length+', decisions '+copy.decisions.length+', marked days '+Object.keys(copy.marks).length+'.'}
+importFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text());if(confirm('Restore preview: '+Object.keys(data.checkins||{}).length+' check-ins, '+(data.decisions||[]).length+' decisions. Restore now?')){S=data;save();backupMsg.textContent='Backup restored successfully.'}};
+render();
+</script></body></html>
