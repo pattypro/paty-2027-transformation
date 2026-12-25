@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Year I Turned Different — Falcon Command Centres</title>
+<title>The Year I Turned Different: Falcon Command Centres</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0b0d;color:#f5efe0;padding-bottom:92px}
 body:before{content:"";position:fixed;inset:0;background:url(falcon-watermark.jpg) center/cover no-repeat;opacity:.34;z-index:-2}
@@ -23,7 +23,7 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 <p>See far. Dive fast. Live disciplined.</p><p class="small">Falcon Command Centres · Falcon Intelligence · Falcon Performance Intelligence</p></header>
 <main>
 <section id="command" class="centre active">
-<div class="card"><h2>Command Centre — Daily Briefing</h2><p id="mission"></p><div class="big" id="score">0/100</div><p>Falcon Score explained: Academic 25% · Technical 20% · Fitness 15% · Finance 20% · Japanese 10% · Discipline 10%</p><div id="scoreBreak"></div></div>
+<div class="card"><h2>Command Centre: Daily Briefing</h2><p id="mission"></p><div class="big" id="score">0/100</div><p>Falcon Score explained: Academic 25% · Technical 20% · Fitness 15% · Finance 20% · Japanese 10% · Discipline 10%</p><div id="scoreBreak"></div></div>
 <div class="grid">
 <div class="card"><h3>Academic</h3><p>Doctorate experiment, publication, conference. Protect deep work before optional activities.</p><div class="bar"><i id="barAcademic"></i></div></div>
 <div class="card"><h3>Technical</h3><p>Python and machine learning 1 hour daily, independent project without AI.</p><div class="bar"><i id="barTechnical"></i></div></div>
@@ -34,14 +34,14 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 </section>
 
 <section id="execution" class="centre">
-<div class="card"><h2>Execution Centre — January 2027 Calendar</h2><p>Press a date to open the daily plan. Done, Missed and Defer save automatically on this device. No save button needed.</p><div class="cal" id="cal"></div><h3 id="planTitle"></h3><div id="plan"></div></div>
-<div class="card"><h2>Compact Daily Check-in — One Minute, All Optional</h2><p id="saved" class="gold">Autosave ready</p>
+<div class="card"><h2>Execution Centre: January 2027 Calendar</h2><p>Press a date to open the daily plan. Done, Missed and Defer save automatically on this device. No save button needed.</p><div class="cal" id="cal"></div><h3 id="planTitle"></h3><div id="plan"></div></div>
+<div class="card"><h2>Compact Daily Check in: One Minute, All Optional</h2><p id="saved" class="gold">Autosave ready</p>
 <label>Sleep hours<input id="sleep" type="number" step="0.5" min="0"></label>
 <label>Academic deep work minutes<input id="academic" type="number" min="0"></label>
 <label>Python and machine learning minutes<input id="python" type="number" min="0"></label>
 <label>Japanese study minutes<input id="japanese" type="number" min="0"></label>
 <label>Exercise minutes<input id="exercise" type="number" min="0"></label>
-<label>Finance activity — saving JPY<input id="saving" type="number" min="0"></label>
+<label>Finance activity: saving JPY<input id="saving" type="number" min="0"></label>
 <label>Business profit RWF<input id="business" type="number" min="0"></label>
 <label>Weight kg<input id="weight" type="number" step="0.1"></label>
 <label>Daily win<textarea id="win"></textarea></label>
@@ -53,7 +53,7 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 <div class="card"><h2>Intelligence Centre</h2><p>Separate interactive experiences, all calculated from the same daily record.</p></div>
 <div class="grid">
 <div class="card"><h3>Daily Briefing</h3><p id="briefing"></p></div>
-<div class="card"><h3>Sunday Report — Automatic Weekly Analysis</h3><div id="sunday"></div></div>
+<div class="card"><h3>Sunday Report: Automatic Weekly Analysis</h3><div id="sunday"></div></div>
 <div class="card"><h3>Chief of Staff</h3><p id="chief2"></p></div>
 <div class="card"><h3>Progress Trajectory</h3><div id="trajectory"></div></div>
 <div class="card"><h3>Neglected Attention</h3><p id="neglected"></p></div>
@@ -63,13 +63,13 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 </section>
 
 <section id="performance" class="centre">
-<div class="card"><h2>Performance Centre — Falcon Personal Performance Analytics</h2><p>Current month compared with previous month. January compared with December 2027 across six dimensions.</p><div id="analytics"></div></div>
+<div class="card"><h2>Performance Centre: Falcon Personal Performance Analytics</h2><p>Current month compared with previous month. January compared with December 2027 across six dimensions.</p><div id="analytics"></div></div>
 <div class="card"><h2>Historical Analytics and Reliability</h2><div id="history"></div><p>One logged activity updates Command, Execution, Intelligence, Performance, Goals, weekly report and Falcon Score. Duplicate marks replace the same record, never duplicate it.</p></div>
-<div class="card"><h2>Finance — JPY RWF USD Never Mixed</h2><div id="finance"></div></div>
+<div class="card"><h2>Finance: JPY RWF USD Never Mixed</h2><div id="finance"></div></div>
 </section>
 
 <section id="goals" class="centre">
-<div class="card"><h2>Goals Centre — 2027 Transformation Timeline</h2><div class="grid">
+<div class="card"><h2>Goals Centre: 2027 Transformation Timeline</h2><div class="grid">
 <div class="card"><h3>Q1 Foundations</h3><p>Doctorate start, Python basics, Japanese N5 review, physique routine.</p></div>
 <div class="card"><h3>Q2 Projects</h3><p>Experiment, machine learning models, Japanese N4, business start.</p></div>
 <div class="card"><h3>Q3 Consolidation</h3><p>Publication, field ML, finance growth, language progress.</p></div>
@@ -87,7 +87,7 @@ label{display:block;margin:10px 0}input,textarea{width:100%;margin-top:5px}.bar{
 <script>
 const KEY='falcon2027v21';let S=JSON.parse(localStorage.getItem(KEY)||'{"marks":{},"checkins":{},"decisions":[],"weekly":{}}');
 let selected=1;const shifts=[4,5,8,9,11,12,15,16,18,19,22,23,25,26,27,29];
-const events={3:'Kubota resume',4:'JICA signing, tell Matsui Kubota',5:'With love serious begins, TOEFL verdict',7:'Seminar 13:00-16:00',8:'JICE questionnaire, Rice decision',12:'Seminar 13:00-16:00',14:'Seminar 13:00-16:00',15:'Kubota submit before 17:00, presentation ready',19:'Seminar 13:00-16:00',21:'Comprehensive exam',26:'Seminar presentation Gisele Patrick Nakayama',28:'M2 final presentation',30:'JICA High School programme'};
+const events={3:'Kubota resume',4:'JICA signing, tell Matsui Kubota',5:'With love serious begins, TOEFL verdict',7:'Seminar 13:00 to 16:00',8:'JICE questionnaire, Rice decision',12:'Seminar 13:00 to 16:00',14:'Seminar 13:00 to 16:00',15:'Kubota submit before 17:00, presentation ready',19:'Seminar 13:00 to 16:00',21:'Comprehensive exam',26:'Seminar presentation Gisele Patrick Nakayama',28:'M2 final presentation',30:'JICA High School programme'};
 function save(){localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Saved automatically '+new Date().toLocaleTimeString();render()}
 function dow(d){return new Date(2027,0,d).getDay()}
 function plan(d){let w=dow(d),a=[['sleep','07:00 Sleep 7 hours','Must'],['academic','09:00 Academic deep work 2 hours','Must'],['python','11:00 Python ML 1 hour','Must']];
@@ -96,7 +96,7 @@ if(w==1)a.push(['workout','15:00 Push workout gym','Important']);if(w==3)a.push(
 if(w==5)a.push(['workout','15:00 Legs workout gym','Important']);if(w==6)a.push(['workout','15:00 Full body home workout','Important']);
 if(w==0)a.push(['workout','15:00 Core and mobility home','Important']);
 if(w==2||w==4)a.push(['seminar','13:00 Seminar','Must']);if(w==4)a.push(['basketball','Basketball Thursday only','Important']);
-if(events[d])a.push(['event',events[d],'Must']);if(shifts.includes(d))a.push(['shift','17:00-01:00 Work shift','Must']);
+if(events[d])a.push(['event',events[d],'Must']);if(shifts.includes(d))a.push(['shift','17:00 to 01:00 Work shift','Must']);
 a.push(['protein','Protein good, no procrastination','Optional']);return a}
 function marks(d){return S.marks[d]||{}}
 function counts(){let done=0,missed=0,deferred=0,total=0;for(let d=1;d<=31;d++){plan(d).forEach(x=>{total++;let v=marks(d)[x[0]];if(v=='done')done++;if(v=='missed')missed++;if(v=='defer')deferred++})}return{done,missed,deferred,total}}
@@ -127,7 +127,7 @@ trajectory.innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span>${k}
 neglected.textContent=weak+' needs attention. Corrective action is scheduled in Top 3.';
 abn.innerHTML=`Accomplished: ${ct.done} activities done.<br>Behind: ${weak}.<br>Next: one focused ${weak} session today.`;
 analytics.innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span><b>${k}</b> weight ${v[1]}%<br><span class="small">Previous month 0 · Improvement +${Math.round(v[0])} · Missed commitments ${ct.missed} · Corrective: protect next session</span></span><b>${Math.round(v[0])}/100</b></div><div class="bar"><i style="width:${v[0]}%"></i></div>`).join('')+'<p>January versus December 2027 will use these same six dimensions.</p>';
-history.innerHTML=`Records: ${Object.keys(S.checkins).length} check-ins · ${ct.done} done · ${ct.missed} missed · ${S.decisions.length} decisions · duplicates prevented by date and activity key.`;
+history.innerHTML=`Records: ${Object.keys(S.checkins).length} records · ${ct.done} done · ${ct.missed} missed · ${S.decisions.length} decisions · duplicates prevented by date and activity key.`;
 finance.innerHTML=`Saving logged ¥${t.saving.toLocaleString()} of ¥250,000 monthly target.<br>Business profit logged RWF ${t.business.toLocaleString()} of RWF 300,000 monthly target.<br>Patience saving target USD 1,000 yearly.`;
 monthly.innerHTML=`January planned ${ct.total} activities · actual done ${ct.done} · missed ${ct.missed} · deferred ${ct.deferred}.`;
 decisions.innerHTML=S.decisions.map(x=>`<div class="card"><b>${x.decision}</b><p>${x.reason}</p><p>Expected: ${x.expected}</p><p>Lesson: ${x.lesson}</p></div>`).join('');
@@ -136,8 +136,8 @@ obstacle.oninput=()=>{S.weekly.obstacle=obstacle.value;save()};correction.oninpu
 }
 function mark(id,v){S.marks[selected]=S.marks[selected]||{};S.marks[selected][id]=S.marks[selected][id]==v?'':v;save()}
 function addDecision(){if(!dDecision.value)return;S.decisions.push({decision:dDecision.value,reason:dReason.value,expected:dExpected.value,lesson:dLesson.value});save()}
-function exportBackup(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='falcon-2027-backup.json';a.click();backupMsg.textContent='Backup exported. Records verified: '+Object.keys(S.checkins).length+' check-ins.'}
-function testRestore(){let copy=JSON.parse(JSON.stringify(S));backupMsg.textContent='Restore test passed without replacing data. Check-ins '+Object.keys(copy.checkins).length+', decisions '+copy.decisions.length+', marked days '+Object.keys(copy.marks).length+'.'}
-importFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text());if(confirm('Restore preview: '+Object.keys(data.checkins||{}).length+' check-ins, '+(data.decisions||[]).length+' decisions. Restore now?')){S=data;save();backupMsg.textContent='Backup restored successfully.'}};
+function exportBackup(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='falcon-2027-backup.json';a.click();backupMsg.textContent='Backup exported. Records verified: '+Object.keys(S.checkins).length+' records.'}
+function testRestore(){let copy=JSON.parse(JSON.stringify(S));backupMsg.textContent='Restore test passed without replacing data. Check ins '+Object.keys(copy.checkins).length+', decisions '+copy.decisions.length+', marked days '+Object.keys(copy.marks).length+'.'}
+importFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text());if(confirm('Restore preview: '+Object.keys(data.checkins||{}).length+' records, '+(data.decisions||[]).length+' decisions. Restore now?')){S=data;save();backupMsg.textContent='Backup restored successfully.'}};
 render();
 </script></body></html>
