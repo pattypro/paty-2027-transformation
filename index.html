@@ -122,7 +122,7 @@ let ckey=month+'-'+selected;let c=S.checkins[ckey]||S.checkins[selected]||{};['s
 let d=dims(),sc=score(),ct=counts(),t=checkTotals();
 document.getElementById('score').textContent=sc+'/100';
 document.getElementById('mission').textContent="Today's mission: academic deep work, Python ML, Japanese N4. Protect the most important academic milestone before optional activities.";
-document.getElementById('scoreBreak').innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span>${k} ${v[1]}%</span><b>${Math.round(v[0])}/100 · ${(v[0]*v[1]/100).toFixed(1)} points</b></div>`).join('');
+document.getElementById('scoreBreak').innerHTML=Object.entries(d).map(([k,v])=>`<div class="row"><span>${k} ${v[1]}% ${evidence()[k]?'':'Missing'}</span><b>${evidence()[k]?Math.round(v[0])+'/100 · '+(v[0]*v[1]/100).toFixed(1)+' points':'Missing, excluded'}</b></div>`).join('');
 barAcademic.style.width=d.Academic[0]+'%';barTechnical.style.width=d.Technical[0]+'%';barFinance.style.width=d.Finance[0]+'%';barFitness.style.width=d.Fitness[0]+'%';
 let weak=Object.entries(d).sort((a,b)=>a[1][0]-b[1][0])[0][0];
 let chiefText='Weakest dimension is '+weak+'. Next action: protect one focused '+weak+' session today before optional activities. Missed '+ct.missed+', deferred '+ct.deferred+'.';
